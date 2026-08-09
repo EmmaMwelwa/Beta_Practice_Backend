@@ -10,7 +10,6 @@ class ContentPathwayRepository:
 
     def get_by_id(self, pathway_id: int):
         return self.db.get(self.model, pathway_id)
-
  
     def create(self, data: dict):
         db_record = self.model(**data)
