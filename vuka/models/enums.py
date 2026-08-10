@@ -7,14 +7,7 @@ class CategoryEnum(str, enum.Enum):
     CAREER_READINESS = "career_readiness"
     DIGITAL_LITERACY = "digital_literacy"
 
-
-class GenderEnum(str, enum.Enum):
-    MALE = "male"
-    FEMALE = "female"
-    OTHER = "other"
-    PREFER_NOT_TO_SAY = "prefer_not_to_say"
-
-
+    
 class UserTypeEnum(str, enum.Enum):
     STUDENT = "student"
     GRADUATE = "highschool_graduate"
@@ -28,3 +21,14 @@ class SubjectFieldEnum(str, enum.Enum):
     HEALTHCARE = "healthcare"
     CREATIVE_ARTS = "creative_arts"
     OTHER = "other"
+
+
+class GenderEnum(str, Enum):
+    MALE = "male"
+    FEMALE = "female"
+    OTHER = "other"
+
+
+class UserTypeEnum(str, Enum):
+    STUDENT = "student"
+    ADMIN = "admin"

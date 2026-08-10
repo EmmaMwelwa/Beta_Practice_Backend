@@ -1,89 +1,27 @@
-from sqlalchemy import Boolean, Integer
-from sqlalchemy import Column
-from sqlalchemy import DateTime
-from sqlalchemy import String
+from sqlalchemy import Column, Integer, String
 from sqlalchemy.orm import relationship
-from sqlalchemy.sql import func
 from vuka.database import Base
+from vuka.models.userprogress import UserProgress
+from vuka.models.verifiedassessment import VerifiedAssessment
+
 
 class Registration(Base):
-    __tablename__ = "registrations"
-    user_id = Column(
-        Integer,
-        primary_key=True,
-        autoincrement=True,
-        index=True,
-        nullable=False
+    __tablename__ = "registration"
+
+    user_id = Column(Integer, primary_key=True, index=True)
+    username = Column(String(50), nullable=False, index=True)
+    email = Column(String(100), nullable=False, index=True)
+
+    user_progress = relationship(
+        "UserProgress",
+        back_populates="user",
+        cascade="all, delete-orphan",
+    )
+    verified_assessment = relationship(
+        "VerifiedAssessment",
+        back_populates="user",
+        cascade="all, delete-orphan",
     )
 
-    first_name = Column(
-            String,
-            nullable=False
-            )
-
-    last_name = Column(
-        String,
-        nullable=False
-        )
 
 
-    username = Column(
-       String,
-       unique=True,
-       nullable=False
-   )
-
-
-    email = Column(
-       String,
-       unique=True,
-       nullable=False
-   )
-
-
-    pass_hash = Column(
-       String,
-       nullable=False
-   )
-
-
-    preferred_language = Column(
-       String,
-       nullable=True
-   )
-
-
-    country = Column(
-       String,
-       nullable=True
-   )
-
-
-    is_verified = Column(
-       Boolean,
-       default=False
-   )
-    is_active = Column(
-    Boolean,
-     nullable=False, server_default="true"
-     )
-
-    user_type = Column(
-       String,
-       nullable=False,
-       server_default="user",
-   )
-
-
-    created_at = Column(
-       DateTime(timezone=True),
-       server_default=func.now()
-   )
-
-
-    onboarding = relationship(
-       "Onboarding",
-       back_populates="registration",
-       cascade="all, delete-orphan",
-       uselist=False,
-   )

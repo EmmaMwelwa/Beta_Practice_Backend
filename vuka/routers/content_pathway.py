@@ -33,8 +33,6 @@ def get_pathway(content_pathway_id: int,db: Session = Depends(get_db)):
 
 
 
-
-
 @router.patch("/{content_pathway_id}", response_model=ContentPathwayResponse)
 def update_pathway(
     content_pathway_id: int, 
