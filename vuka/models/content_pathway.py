@@ -10,4 +10,5 @@ class ContentPathway(Base):
     external_media_url = Column(Text, nullable=False)
     media_description = Column(Text, nullable=False)
     date = Column(Date, nullable=False, index=True)
+
     content = relationship("Content", back_populates="content_pathway")

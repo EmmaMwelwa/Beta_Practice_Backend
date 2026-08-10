@@ -21,7 +21,7 @@ class Onboarding(Base):
 
 
    onboarding_id = Column(Integer, primary_key=True, index=True)
-   user_id = Column(Integer, ForeignKey("registrations.user_id"), unique=True, nullable=False, index=True)
+   user_id = Column(Integer, ForeignKey("registration.user_id"), unique=True, nullable=False, index=True)
    user_interests = Column(JSONB, nullable=False)
    social_platforms = Column(Enum(SocialPlatformEnum), nullable=False)
    user_goal = Column(JSONB, nullable=False)

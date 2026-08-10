@@ -10,5 +10,5 @@ class Content(Base):
     source_platform = Column(Text, nullable=False)
     media_description = Column(Text, nullable=False)
     datetime = Column(DateTime, nullable=False)
-    content_pathway = relationship("ContentPathway", back_populates="content")
 
+    content_pathway = relationship("ContentPathway", back_populates="content")
