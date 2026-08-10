@@ -1,7 +1,7 @@
-from fastapi import APIRouter, Depends, status
+from fastapi import APIRouter, Depends, status, HTTPException
 from sqlalchemy.orm import Session
 from typing import List
-from database import get_db 
+from vuka.database import get_db 
 from vuka.models.content_pathway import ContentPathway
 from vuka.services.content_pathway import ContentPathwayService
 from vuka.schemas.content_pathway import (

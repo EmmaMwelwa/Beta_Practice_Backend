@@ -1,7 +1,7 @@
 from typing import List
 from fastapi import APIRouter, Depends, status, Query
 from sqlalchemy.orm import Session
-from database import get_db
+from vuka.database import get_db
 from vuka.schemas.contents import ContentCreate, ContentResponse, ContentUpdate
 from vuka.services.contents import ContentService
 
