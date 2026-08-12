@@ -1,4 +1,4 @@
-from __future__ import annotations
+from typing import List, Optional, Set
 from sqlalchemy.orm import Session
 
 from vuka.models.opportunity_recommendation import OpportunityRecommendation
@@ -13,25 +13,24 @@ class OpportunityRecommendationRepository:
     def __init__(self, db: Session):
         self.db = db
 
-    def get(self, opportunity_id: int) -> OpportunityRecommendation | None:
+    def get(self, opportunity_id: int) -> Optional[OpportunityRecommendation]:
         return (
             self.db.query(OpportunityRecommendation)
             .filter(OpportunityRecommendation.opportunity_id == opportunity_id)
             .first()
         )
 
-    def list(self, skip: int = 0, limit: int = 100) -> list[OpportunityRecommendation]:
+    def list(self, skip: int = 0, limit: int = 100) -> List[OpportunityRecommendation]:
         return self.db.query(OpportunityRecommendation).offset(skip).limit(limit).all()
 
-    def list_by_user(self, user_id: int) -> list[OpportunityRecommendation]:
+    def list_by_user(self, user_id: int) -> List[OpportunityRecommendation]:
         return (
             self.db.query(OpportunityRecommendation)
             .filter(OpportunityRecommendation.user_id == user_id)
             .all()
         )
 
-    def list_urls_for_user(self, user_id: int) -> set[str]:
-        # Using scalars() ensures you get a flat list of strings safely
+    def list_urls_for_user(self, user_id: int) -> Set[str]:
         return set(
             self.db.query(OpportunityRecommendation.external_media_url)
             .filter(OpportunityRecommendation.user_id == user_id)
@@ -39,8 +38,7 @@ class OpportunityRecommendationRepository:
             .all()
         )
 
-    def list_urls_by_subject(self, subject_field: SubjectFieldEnum) -> set[str]:
-        # Added type hint and modernized scalar fetching
+    def list_urls_by_subject(self, subject_field: SubjectFieldEnum) -> Set[str]:
         return set(
             self.db.query(OpportunityRecommendation.external_media_url)
             .filter(OpportunityRecommendation.subject_field == subject_field)
@@ -50,7 +48,7 @@ class OpportunityRecommendationRepository:
 
     def list_by_subject(
         self, subject_field: SubjectFieldEnum, skip: int = 0, limit: int = 100
-    ) -> list[OpportunityRecommendation]:
+    ) -> List[OpportunityRecommendation]:
         return (
             self.db.query(OpportunityRecommendation)
             .filter(OpportunityRecommendation.subject_field == subject_field)
@@ -59,7 +57,7 @@ class OpportunityRecommendationRepository:
             .all()
         )
 
-    def list_unassigned(self, skip: int = 0, limit: int = 100) -> list[OpportunityRecommendation]:
+    def list_unassigned(self, skip: int = 0, limit: int = 100) -> List[OpportunityRecommendation]:
         return (
             self.db.query(OpportunityRecommendation)
             .filter(OpportunityRecommendation.user_id.is_(None))
