@@ -20,5 +20,4 @@ class OpportunityRecommendation(Base):
     media_description = Column(Text, nullable=False)
     opportunity_date = Column(DateTime, nullable=False)
 
-    # Ensure the "Registration" model uses the exact same Base import
     user = relationship("Registration", back_populates="opportunity_recommendations")
