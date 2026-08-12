@@ -4,9 +4,7 @@ from typing import List
 from database import get_db 
 from vuka.models.content_pathway import ContentPathway
 from vuka.services.content_pathway import ContentPathwayService
-from vuka.schemas.content_pathway import (
-    ContentPathwayCreate, 
-    ContentPathwayUpdate, 
+from vuka.schemas.content_pathway import (ContentPathwayCreate, ContentPathwayUpdate, 
     ContentPathwayResponse
 )
 
@@ -30,7 +28,6 @@ def get_pathway(content_pathway_id: int,db: Session = Depends(get_db)):
     if not db_service:
         raise HTTPException(status_code = status.HTTP_404_NOT_FOUND, detail = "content pathway not found")
     return db_service
-
 
 
 

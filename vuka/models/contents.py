@@ -1,6 +1,6 @@
 from sqlalchemy import Column, DateTime, Integer, Text
 from sqlalchemy.orm import relationship
-from vuka.database import Base
+from database import Base
 
 class Content(Base):
     __tablename__ = "content"
@@ -10,5 +10,5 @@ class Content(Base):
     source_platform = Column(Text, nullable=False)
     media_description = Column(Text, nullable=False)
     datetime = Column(DateTime, nullable=False)
-    content_pathway = relationship("ContentPathway", back_populates="content")
 
+    content_pathway = relationship("ContentPathway", back_populates="content")

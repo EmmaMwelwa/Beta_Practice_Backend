@@ -1,15 +1,13 @@
 from fastapi import FastAPI
 from dotenv import load_dotenv
-from vuka.database import init_db
-from vuka.routers import registration, onboarding
-from vuka.routers import admin
-
+from database import Base, engine
+from vuka.routers.content_pathway import router as pathway_router
+from vuka.routers.contents import router as content_router
 
 load_dotenv()
 
-app = FastAPI(title="Beta Backend")
+app = FastAPI(title="Vuka API")
+app.include_router(content_router)
+app.include_router(pathway_router)
 
-app.include_router(registration.router, prefix="/registration")
-app.include_router(onboarding.router, prefix="/onboarding")
-app.include_router(admin.router, prefix="/admin")
-init_db()
+Base.metadata.create_all(bind=engine)

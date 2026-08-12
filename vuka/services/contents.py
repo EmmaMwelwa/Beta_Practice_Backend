@@ -1,5 +1,6 @@
 import os
 from datetime import datetime, timezone
+from enum import Enum
 from typing import List
 import httpx
 from fastapi import HTTPException
@@ -8,7 +9,6 @@ from vuka.models.contents import Content
 from vuka.repositories.contents import ContentRepository
 from vuka.schemas.contents import ContentCreate, ContentUpdate
 
-
 try:
     from dotenv import load_dotenv
 except ImportError:
@@ -16,6 +16,12 @@ except ImportError:
         return False
 
 load_dotenv()
+
+
+class AllowedSites(str, Enum):
+    TIKTOK = "tiktok.com"
+    INSTAGRAM = "instagram.com"
+    YOUTUBE = "youtube.com"
 
 
 class ContentService:
@@ -47,19 +53,20 @@ class ContentService:
         if "external_media_url" in data_dict and data_dict["external_media_url"]:
             data_dict["external_media_url"] = str(data_dict["external_media_url"])
         return self.repo.update(content_id, data_dict)
-       
 
     def delete(self, content_id: int) -> bool:
         self.get_by_id(content_id)
         return self.repo.delete(content_id)
 
-    def fetch_and_save_from_serper(self, query: str):
+    def fetch_and_save_from_serper(self, query: str, site: AllowedSites):
         if not self.serper_api_key:
             raise HTTPException(status_code=500, detail="Missing SERPER_API_KEY configuration.")
-
+        
+        search_query = f"{query} site:{site.value}"
+        
         url = "https://google.serper.dev/search"
         headers = {"X-API-KEY": self.serper_api_key, "Content-Type": "application/json"}
-        payload = {"q": query}
+        payload = {"q": search_query}
 
         try:
             with httpx.Client() as client:
@@ -91,16 +98,22 @@ class ContentService:
 
         return saved_records
 
-    def fetch_and_save_from_youtube(self, query: str) -> List[Content]:
+    def fetch_and_save_from_youtube(self, query: str, site: AllowedSites) -> List[Content]:
         if not self.youtube_api_key:
             raise HTTPException(status_code=500, detail="Missing YOUTUBE_API_KEY configuration.")
+
+        if site != AllowedSites.YOUTUBE:
+            raise HTTPException(
+                status_code=400, 
+                detail=f"The YouTube API can only retrieve content from youtube.com. You passed: {site.value}"
+            )
 
         url = "https://www.googleapis.com/youtube/v3/search"
         params = {
             "part": "snippet",
             "q": query,
             "type": "video",
-            "maxResults": 10,
+            "maxResults": 15,
             "key": self.youtube_api_key
         }
 
@@ -142,7 +155,3 @@ class ContentService:
             saved_records.append(record)
 
         return saved_records
-
-
-
-
