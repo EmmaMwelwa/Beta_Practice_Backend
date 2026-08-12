@@ -13,5 +13,5 @@ class VerifiedAssessment(Base):
     score = Column(Integer, nullable=False, default=0)
     assessment_date = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
 
-    assessment = relationship("UserProgress", back_populates="assessment")
-    user = relationship("Registration", back_populates="verified_assessment")
+    user_progress = relationship("UserProgress", back_populates="assessment")
+    registration = relationship("Registration", back_populates="assessment")

@@ -4,7 +4,6 @@ from fastapi import HTTPException, status
 from sqlalchemy.orm import Session
 from vuka.models.userprogress import UserProgress
 from vuka.repositories.userprogress import UserProgressRepository
-from vuka.repositories.registration import RegistrationRepository
 from vuka.repositories.verifiedassessment import VerifiedAssessmentRepository
 from vuka.schemas.userprogress import (
     UserProgressCreate,
@@ -15,6 +14,7 @@ from vuka.schemas.userprogress import (
     WeeklyActivityDay,
 )
 
+
 WEEKDAY_LABELS = ["M", "T", "W", "T", "F", "S", "S"]
 
 class UserProgressService:
@@ -22,6 +22,28 @@ class UserProgressService:
         self.repo = UserProgressRepository(db)
         self.registration_repo = RegistrationRepository(db)
         self.assessment_repo = VerifiedAssessmentRepository(db)
+
+    def _build_performance_payload(self, calculated_score: int) -> dict:
+        if 75 <= calculated_score <= 100:
+            return {
+                "performance_tier": "High",
+                "description": "Exceptional mastery of skills learnt.",
+                "what_happens_next": "Unlocks unlimited opportunities",
+                "can_retake": False,
+            }
+        if 50 <= calculated_score <= 74:
+            return {
+                "performance_tier": "Average",
+                "description": "Satisfactory, grasps the core concepts and meets the basic standards.",
+                "what_happens_next": "Unlocks limited opportunities",
+                "can_retake": False,
+            }
+        return {
+            "performance_tier": "Low",
+            "description": "Unsatisfactory, missed core concepts and need for intervention.",
+            "what_happens_next": "Does not unlock opportunities. Given chances to retake assessments.",
+            "can_retake": True,
+        }
 
     def _compute_streak(self, user_id: int, activity_date: date) -> int:
         last_record = self.repo.get_most_recent(user_id)
@@ -62,7 +84,9 @@ class UserProgressService:
         progress = self.get(progress_id)
         mock_score = getattr(submission, "mock_score", None)
         if mock_score is not None:
-            progress = self.repo.update(progress, {"score": mock_score})
+            updated_data = {"score": mock_score}
+            updated_data.update(self._build_performance_payload(mock_score))
+            progress = self.repo.update(progress, updated_data)
         return progress
 
     def list(self, skip: int = 0, limit: int = 100) -> List[UserProgress]: 

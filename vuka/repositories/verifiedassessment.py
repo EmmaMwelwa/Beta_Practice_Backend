@@ -46,4 +46,3 @@ class VerifiedAssessmentRepository:
             self.db.delete(assessment)
             self.db.commit()
         return assessment
-

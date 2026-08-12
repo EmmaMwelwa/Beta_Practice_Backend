@@ -33,8 +33,6 @@ def get_all(db: Session = Depends(get_db)):
 def get_one(assessment_id: int, db: Session = Depends(get_db)):
     service = get_verified_assessment_service(db)
     assessment = service.get_by_id(assessment_id)
-    if not assessment:
-        raise HTTPException(404, "Assessment not found")
     return assessment
 
 
@@ -42,8 +40,6 @@ def get_one(assessment_id: int, db: Session = Depends(get_db)):
 def update_assessment(assessment_id: int, assessment_update: VerifiedAssessmentUpdate, db: Session = Depends(get_db)):
     service = get_verified_assessment_service(db)
     assessment = service.update(assessment_id, assessment_update)
-    if not assessment:
-        raise HTTPException(404, "Assessment not found")
     return assessment
 
 
@@ -51,6 +47,4 @@ def update_assessment(assessment_id: int, assessment_update: VerifiedAssessmentU
 def delete(assessment_id: int, db: Session = Depends(get_db)):
     service = get_verified_assessment_service(db)
     assessment = service.delete(assessment_id)
-    if not assessment:
-        raise HTTPException(404, "Assessment not found")
     return {"message": "Assessment deleted successfully"}

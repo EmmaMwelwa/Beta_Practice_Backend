@@ -2,6 +2,7 @@ from sqlalchemy import Column, Integer, String, Boolean, ForeignKey
 from sqlalchemy.orm import relationship
 from vuka.database import Base
 
+
 class UserProgress(Base):
     __tablename__ = "user_progress"
 
@@ -11,7 +12,5 @@ class UserProgress(Base):
     score = Column(Integer, nullable=False)
     streak_count = Column(Integer, default=0)
 
-    assessment = relationship("VerifiedAssessment", back_populates="assessment")
-    user = relationship("Registration", back_populates="user_progress")
-
-
+    registration = relationship("Registration", back_populates="progress")
+    assessment = relationship("VerifiedAssessment", back_populates="user_progress")
