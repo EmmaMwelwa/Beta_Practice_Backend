@@ -3,7 +3,8 @@ from fastapi import APIRouter, Depends, status, Query
 from sqlalchemy.orm import Session
 from database import get_db
 from vuka.schemas.contents import ContentCreate, ContentResponse, ContentUpdate
-from vuka.services.contents import ContentService, AllowedSites  # Added AllowedSites import
+from vuka.services.contents import ContentService, AllowedSites  
+
 
 router = APIRouter(prefix="/contents", tags=["Contents"])
 
@@ -20,13 +21,13 @@ def fetch_and_save_serper(
 ):
     return service.fetch_and_save_from_serper(query=query, site=site)
 
-
 @router.post("/youtube", response_model=List[ContentResponse], status_code=status.HTTP_201_CREATED)
 def fetch_and_save_youtube(
     query: str = Query(..., min_length=1),
     service: ContentService = Depends(get_service),
 ):
-    return service.fetch_and_save_from_youtube(query=query, site=site)
+    return service.fetch_and_save_from_youtube(query=query)
+
 
 
 @router.get("/{content_id}", response_model=ContentResponse)

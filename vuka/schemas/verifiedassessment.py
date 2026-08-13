@@ -1,16 +1,12 @@
 from datetime import datetime
-from enum import Enum
 from pydantic import BaseModel
-from typing import Optional, Any
+from typing import Any
+
 
 class VerifiedAssessmentCreate(BaseModel):
     user_id: int
     category: str
-    score: int = 0
 
-class AssessmentProgress(str, Enum):
-    in_progress = "in_progress"
-    completed = "completed"
 
 class VerifiedAssessmentResponse(BaseModel):
     assessment_id: int
@@ -18,20 +14,20 @@ class VerifiedAssessmentResponse(BaseModel):
     category: str
     score: int
     assessment_date: datetime
+    model_config = {"from_attributes": True}
 
-    model_config = {
-        "from_attributes": True
-    }
+
+class AnswerItem(BaseModel):
+    question_id: str
+    is_correct: bool
+
 
 class AssessmentSubmission(BaseModel):
     user_id: int
     assessment_id: int
-    answers: list[dict[str, Any]]
+    answers: list[AnswerItem]
+
 
 class VerifiedAssessmentUpdate(BaseModel):
-    category: Optional[str] = None
-    score: Optional[int] = None
-
-
-class AssessmentsDelete(BaseModel):
-    assessment_id: int
+    category: str | None = None
+    score: int | None = None

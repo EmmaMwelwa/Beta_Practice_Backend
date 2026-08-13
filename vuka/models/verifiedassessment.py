@@ -1,7 +1,7 @@
 from sqlalchemy import Column, String, Integer, DateTime, ForeignKey
 from sqlalchemy.orm import relationship
 from sqlalchemy.sql import func
-from vuka.database import Base
+from database import Base
 
 
 class VerifiedAssessment(Base):

@@ -6,7 +6,7 @@ import httpx
 from fastapi import HTTPException
 from sqlalchemy.orm import Session
 from vuka.models.contents import Content
-from vuka.repositories.contents import ContentRepository
+from vuka.repositories.content import ContentRepository
 from vuka.schemas.contents import ContentCreate, ContentUpdate
 
 try:
@@ -98,7 +98,7 @@ class ContentService:
 
         return saved_records
 
-    def fetch_and_save_from_youtube(self, query: str, site: AllowedSites) -> List[Content]:
+    def fetch_and_save_from_youtube(self, query: str) -> List[Content]:
         if not self.youtube_api_key:
             raise HTTPException(status_code=500, detail="Missing YOUTUBE_API_KEY configuration.")
 
